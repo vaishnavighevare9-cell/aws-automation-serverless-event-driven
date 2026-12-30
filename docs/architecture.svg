@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1016" width="1400" height="1016" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">AWS Project 3 | CSV imports, records API and EC2 automation</title>
+<desc id="desc">The IAM records API and an S3 to SQS import pipeline share a DynamoDB table. Ingest reads a key from Secrets Manager. Separate queues capture upload and job failures. Worker summaries and CloudWatch alarms target SNS. Scheduler and Systems Manager independently target a dedicated EC2 instance.</desc>
+<rect x="0" y="0" width="1400" height="1016" rx="0" fill="#f4f8fb" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="1400" height="94" rx="0" fill="#122b45" stroke="none" stroke-width="1.6"/>
+<text x="44" y="33" font-size="15" fill="#96e3d7" font-weight="700" letter-spacing="1.6">AWS PROJECT 3    /    CLOUDFORMATION</text>
+<text x="43" y="73" font-size="32" fill="white" font-weight="700" letter-spacing="0">CSV imports, records API and EC2 automation</text>
+<path d="M943 50H982" fill="none" stroke="#a1e9de" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M987 50l-12 -7v14z" fill="#a1e9de"/>
+<text x="997" y="56" font-size="18" fill="white" font-weight="600" letter-spacing="0">Configured flow</text>
+<path d="M1153 50H1192" fill="none" stroke="#ffc396" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" stroke-dasharray="6 6"/>
+<path d="M1197 50l-12 -7v14z" fill="#ffc396"/>
+<text x="1207" y="56" font-size="18" fill="white" font-weight="600" letter-spacing="0">Failure path</text>
+<rect x="44" y="115" width="40" height="30" rx="8" fill="#2b56ae" stroke="none" stroke-width="1.6"/>
+<text x="54" y="137" font-size="16" fill="white" font-weight="700" letter-spacing="0">01</text>
+<text x="98" y="137" font-size="20" fill="#2b56ae" font-weight="700" letter-spacing="0.5">Records API</text>
+<g id="Rest">
+<rect x="44" y="160" width="302" height="136" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(61 176)">
+<path d="M8 5l-6 7 6 7M16 5l6 7-6 7M14 3l-4 18" fill="none" stroke="#2b56ae" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="95" y="195" font-size="16" fill="#2b56ae" font-weight="700" letter-spacing="0.8">API GATEWAY</text>
+<text x="61" y="229" font-size="21" fill="#122b45" font-weight="700" letter-spacing="0">REST · /demo/records</text>
+<text x="61" y="257" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Edge-optimized API</text>
+<text x="61" y="281" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">AWS_IAM on all methods</text>
+</g>
+<path d="M347 228H392" fill="none" stroke="#2b56ae" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M396 228l-12 -7v14z" fill="#2b56ae"/>
+<rect x="398" y="160" width="638" height="136" rx="14" fill="#edf2ff" stroke="#bfcff4" stroke-width="1.6"/>
+<g transform="translate(418 177)">
+<path d="M4 3h6l8 18h4 M12 9L5 21H2" fill="none" stroke="#2b56ae" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="452" y="196" font-size="16" fill="#2b56ae" font-weight="700" letter-spacing="0.8">LAMBDA   /   THREE PROXY INTEGRATIONS</text>
+<text x="418" y="238" font-size="22" fill="#122b45" font-weight="700" letter-spacing="0">GET</text>
+<text x="418" y="268" font-size="18" fill="#3e556b" font-weight="400" letter-spacing="0">Read or scan</text>
+<path d="M604 216v60" fill="none" stroke="#c5d2ef" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<text x="626" y="238" font-size="22" fill="#122b45" font-weight="700" letter-spacing="0">POST</text>
+<text x="626" y="268" font-size="18" fill="#3e556b" font-weight="400" letter-spacing="0">Create app-*</text>
+<path d="M812 216v60" fill="none" stroke="#c5d2ef" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+<text x="834" y="238" font-size="22" fill="#122b45" font-weight="700" letter-spacing="0">DELETE</text>
+<text x="834" y="268" font-size="18" fill="#3e556b" font-weight="400" letter-spacing="0">Remove app-*</text>
+<path d="M1037 228H1117" fill="none" stroke="#2b56ae" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M1122 228l-12 -7v14z" fill="#2b56ae"/>
+<g id="Data">
+<rect x="1124" y="160" width="232" height="336" rx="14" fill="#122b45" stroke="none" stroke-width="1.6"/>
+<g transform="translate(1142 181)">
+<path d="M3 6a9 4 0 0 0 18 0a9 4 0 0 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0" fill="none" stroke="#98e6da" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="1176" y="200" font-size="16" fill="#98e6da" font-weight="700" letter-spacing="0.8">DYNAMODB</text>
+<text x="1142" y="247" font-size="30" fill="white" font-weight="700" letter-spacing="0">Data</text>
+<text x="1142" y="279" font-size="19" fill="white" font-weight="400" letter-spacing="0">On demand</text>
+<text x="1142" y="306" font-size="18" fill="#c6d9e7" font-weight="400" letter-spacing="0">Partition key  ·  id</text>
+<path d="M1142 333H1338" fill="none" stroke="#4b6277" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+<text x="1142" y="374" font-size="20" fill="#98e6da" font-weight="700" letter-spacing="0">app-</text>
+<text x="1215" y="374" font-size="19" fill="white" font-weight="400" letter-spacing="0">API items</text>
+<text x="1142" y="416" font-size="20" fill="#98e6da" font-weight="700" letter-spacing="0">row-</text>
+<text x="1215" y="416" font-size="19" fill="white" font-weight="400" letter-spacing="0">CSV rows</text>
+<text x="1142" y="458" font-size="20" fill="#98e6da" font-weight="700" letter-spacing="0">file-</text>
+<text x="1215" y="458" font-size="19" fill="white" font-weight="400" letter-spacing="0">Receipts</text>
+</g>
+<rect x="44" y="314" width="40" height="30" rx="8" fill="#007565" stroke="none" stroke-width="1.6"/>
+<text x="54" y="336" font-size="16" fill="white" font-weight="700" letter-spacing="0">02</text>
+<text x="98" y="336" font-size="20" fill="#007565" font-weight="700" letter-spacing="0.5">CSV import</text>
+<g id="Uploads">
+<rect x="44" y="356" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(61 372)">
+<path d="M3 4h18l-3 16H6z M4 9q8 4 16 0" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="95" y="391" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">AMAZON S3</text>
+<text x="61" y="425" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">Uploads</text>
+<text x="61" y="453" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">incoming/*.csv</text>
+<text x="61" y="477" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Versioned objects</text>
+</g>
+<g id="Ingest">
+<rect x="314" y="356" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(331 372)">
+<path d="M4 3h6l8 18h4 M12 9L5 21H2" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="365" y="391" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">LAMBDA</text>
+<text x="331" y="425" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">Ingest</text>
+<text x="331" y="453" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Read exact version</text>
+<text x="331" y="477" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Validate + HMAC</text>
+</g>
+<g id="Jobs">
+<rect x="584" y="356" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(601 372)">
+<path d="M2 4v16M22 4v16M6 9h4v6H6zM14 9h4v6h-4z" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="635" y="391" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">AMAZON SQS</text>
+<text x="601" y="425" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">Jobs</text>
+<text x="601" y="453" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">180 s visibility</text>
+<text x="601" y="477" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Batch 1 · up to 5 workers</text>
+</g>
+<g id="Worker">
+<rect x="854" y="356" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(871 372)">
+<path d="M4 3h6l8 18h4 M12 9L5 21H2" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="905" y="391" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">LAMBDA</text>
+<text x="871" y="425" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">Worker</text>
+<text x="871" y="453" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Commit rows + receipt</text>
+<text x="871" y="477" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Update after publish</text>
+</g>
+<path d="M277 426H307" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M312 426l-12 -7v14z" fill="#007565"/>
+<path d="M547 426H577" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M582 426l-12 -7v14z" fill="#007565"/>
+<path d="M817 426H847" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M852 426l-12 -7v14z" fill="#007565"/>
+<path d="M1087 426H1117" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M1122 426l-12 -7v14z" fill="#007565"/>
+<g id="FingerprintKey">
+<rect x="44" y="559" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(61 575)">
+<path d="M13 8a5 5 0 1 1 3 3L6 21H2v-4zM17 6h.5" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="95" y="594" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">SECRETS MANAGER</text>
+<text x="61" y="628" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">FingerprintKey</text>
+<text x="61" y="656" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Generated key</text>
+<text x="61" y="680" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Ingest reads it</text>
+</g>
+<g id="UploadFailures">
+<rect x="314" y="559" width="232" height="140" rx="14" fill="#fff5ea" stroke="#ecc4a6" stroke-width="1.6"/>
+<g transform="translate(331 575)">
+<path d="M12 2L1 21h22zM12 9v5m0 3v.3" fill="none" stroke="#ab4a15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="365" y="594" font-size="16" fill="#ab4a15" font-weight="700" letter-spacing="0.8">SQS  /  FAILURES</text>
+<text x="331" y="628" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">UploadFailures</text>
+<text x="331" y="656" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Original S3 event</text>
+<text x="331" y="680" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">14-day retention</text>
+</g>
+<g id="WorkerDLQ">
+<rect x="584" y="559" width="232" height="140" rx="14" fill="#fff5ea" stroke="#ecc4a6" stroke-width="1.6"/>
+<g transform="translate(601 575)">
+<path d="M12 2L1 21h22zM12 9v5m0 3v.3" fill="none" stroke="#ab4a15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="635" y="594" font-size="16" fill="#ab4a15" font-weight="700" letter-spacing="0.8">SQS  /  FAILURES</text>
+<text x="601" y="628" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">WorkerDLQ</text>
+<text x="601" y="656" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Failed job</text>
+<text x="601" y="680" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">14-day retention</text>
+</g>
+<g id="Notifications">
+<rect x="854" y="559" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(871 575)">
+<path d="M3 17h18l-2-4V9a7 7 0 0 0-14 0v4zM10 21h4" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="905" y="594" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">AMAZON SNS</text>
+<text x="871" y="628" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">Notifications</text>
+<text x="871" y="656" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Shared topic</text>
+<text x="871" y="680" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">No subscription</text>
+</g>
+<g id="Monitor">
+<rect x="1124" y="559" width="232" height="140" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(1141 575)">
+<path d="M3 3v18h18M7 14l4-5 4 3 6-8" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="1175" y="594" font-size="16" fill="#007565" font-weight="700" letter-spacing="0.8">CLOUDWATCH</text>
+<text x="1141" y="628" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">15 alarms</text>
+<text x="1141" y="656" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Alarm actions to SNS</text>
+<text x="1141" y="680" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">5 log groups · dashboard</text>
+</g>
+<path d="M160 558V527H354V505" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M354 498l-7 12h14z" fill="#007565"/>
+<path d="M486 497V552" fill="none" stroke="#ab4a15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" stroke-dasharray="6 6"/>
+<path d="M486 557l-7 -12h14z" fill="#ab4a15"/>
+<path d="M700 497V552" fill="none" stroke="#ab4a15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" stroke-dasharray="6 6"/>
+<path d="M700 557l-7 -12h14z" fill="#ab4a15"/>
+<path d="M970 497V552" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M970 557l-7 -12h14z" fill="#007565"/>
+<path d="M1123 629H1094" fill="none" stroke="#007565" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M1088 629l12 -7v14z" fill="#007565"/>
+<text x="377" y="534" font-size="16" fill="#ab4a15" font-weight="600" letter-spacing="0">After retries</text>
+<text x="716" y="534" font-size="16" fill="#ab4a15" font-weight="600" letter-spacing="0">4 receives</text>
+<text x="985" y="534" font-size="16" fill="#007565" font-weight="600" letter-spacing="0">Summary</text>
+<text x="45" y="733" font-size="18" fill="#3e556b" font-weight="400" letter-spacing="0">CloudWatch monitors Lambda errors, throttles and failed dead-letter sends, SQS backlog and failure queues, and API Gateway 5XX errors.</text>
+<path d="M44 761H1356" fill="none" stroke="#d3dfe8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<rect x="44" y="783" width="40" height="30" rx="8" fill="#6043a0" stroke="none" stroke-width="1.6"/>
+<text x="54" y="805" font-size="16" fill="white" font-weight="700" letter-spacing="0">03</text>
+<text x="98" y="805" font-size="20" fill="#6043a0" font-weight="700" letter-spacing="0.5">Dedicated EC2 instance</text>
+<text x="984" y="805" font-size="18" fill="#6043a0" font-weight="600" letter-spacing="0">Independent of the data paths   /   UTC</text>
+<g id="Schedules">
+<rect x="44" y="829" width="376" height="150" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(61 845)">
+<path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6v6l5 3" fill="none" stroke="#6043a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="95" y="864" font-size="16" fill="#6043a0" font-weight="700" letter-spacing="0.8">EVENTBRIDGE SCHEDULER</text>
+<text x="61" y="898" font-size="23" fill="#122b45" font-weight="700" letter-spacing="0">Weekday power</text>
+<text x="61" y="926" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">08:00 start  ·  18:00 stop</text>
+<text x="61" y="950" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Two roles scoped to this instance</text>
+</g>
+<g id="DemoInstance">
+<rect x="481" y="829" width="438" height="150" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(498 845)">
+<path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" fill="none" stroke="#6043a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="532" y="864" font-size="16" fill="#6043a0" font-weight="700" letter-spacing="0.8">AMAZON EC2</text>
+<text x="498" y="898" font-size="21" fill="#122b45" font-weight="700" letter-spacing="0">DemoInstance  ·  t3.micro</text>
+<text x="498" y="926" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Amazon Linux 2023  ·  SSM profile</text>
+<text x="498" y="950" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Existing VPC and public subnet</text>
+</g>
+<g id="PatchScan">
+<rect x="980" y="829" width="376" height="150" rx="14" fill="white" stroke="#d3dfe8" stroke-width="1.6"/>
+<g transform="translate(997 845)">
+<path d="M7 3H3v4m14-4h4v4M3 17v4h4m10 0h4v-4M7 12l4 4 6-8" fill="none" stroke="#6043a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+</g>
+<text x="1031" y="864" font-size="16" fill="#6043a0" font-weight="700" letter-spacing="0.8">SSM STATE MANAGER</text>
+<text x="997" y="898" font-size="21" fill="#122b45" font-weight="700" letter-spacing="0">PatchScan  ·  Wed 14:00</text>
+<text x="997" y="926" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">AWS-RunPatchBaseline</text>
+<text x="997" y="950" font-size="17" fill="#3e556b" font-weight="400" letter-spacing="0">Scan only  ·  NoReboot</text>
+</g>
+<path d="M421 904H474" fill="none" stroke="#6043a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M479 904l-12 -7v14z" fill="#6043a0"/>
+<path d="M979 904H926" fill="none" stroke="#6043a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+<path d="M921 904l12 -7v14z" fill="#6043a0"/>
+</svg>

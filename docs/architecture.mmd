@@ -1,0 +1,46 @@
+%% Logical paths from template.json. Labels use logical IDs, never deployed names.
+flowchart LR
+    subgraph api["Records API"]
+        Rest["API Gateway REST · EDGE<br/>/demo/records · AWS_IAM"]
+        Methods["Three Lambda functions<br/>Get · Post · Delete"]
+        Rest -->|AWS_PROXY| Methods
+    end
+    Data[("DynamoDB · Data<br/>id · on demand<br/>app- / row- / file-")]
+    Methods -->|Read all · mutate app- only| Data
+
+    subgraph csv["Versioned CSV import"]
+        Uploads["S3 · Uploads<br/>incoming/*.csv"]
+        Ingest["Lambda · Ingest<br/>Read version · validate · HMAC"]
+        FingerprintKey["Secrets Manager<br/>FingerprintKey"]
+        Jobs["SQS · Jobs<br/>180 s visibility"]
+        Worker["Lambda · Worker<br/>Conditional receipt"]
+        UploadFailures["SQS · UploadFailures<br/>Original event"]
+        WorkerDLQ["SQS · WorkerDLQ<br/>Failed job"]
+        Uploads -->|ObjectCreated| Ingest
+        FingerprintKey -->|Key for HMAC| Ingest
+        Ingest -->|Job with rows| Jobs
+        Ingest -.->|Async failures| UploadFailures
+        Jobs -->|Consume · batch 1 · max 5| Worker
+        Jobs -.->|maxReceiveCount 4| WorkerDLQ
+    end
+    Worker -->|Transaction and status update| Data
+    Notifications["SNS · Notifications<br/>No subscription in stack"]
+    Worker -->|Summary after commit| Notifications
+    Monitor["CloudWatch · 15 alarms<br/>Lambda · SQS · API Gateway<br/>5 log groups · 1 dashboard"]
+    Monitor -->|Alarm actions| Notifications
+
+    subgraph ops["Independent EC2 automation · UTC"]
+        Schedules["EventBridge Scheduler<br/>StartSchedule 08:00 · StopSchedule 18:00<br/>Monday to Friday"]
+        DemoInstance["EC2 · DemoInstance<br/>AL2023 · t3.micro · SSM profile<br/>Existing VPC and public subnet"]
+        PatchScan["SSM State Manager · PatchScan<br/>AWS-RunPatchBaseline<br/>Wednesday 14:00 · Scan · NoReboot"]
+        Schedules -->|Start and stop| DemoInstance
+        PatchScan -->|Association target| DemoInstance
+    end
+    classDef apiNode fill:#eef3ff,stroke:#5772bd,color:#162e64
+    classDef flowNode fill:#edfaf7,stroke:#198374,color:#0e5047
+    classDef failNode fill:#fff5eb,stroke:#b85b25,color:#8a3e14
+    classDef opsNode fill:#f5f1ff,stroke:#7755b7,color:#452781
+    class Rest,Methods apiNode
+    class Uploads,Ingest,FingerprintKey,Jobs,Worker,Data,Notifications,Monitor flowNode
+    class WorkerDLQ,UploadFailures failNode
+    class Schedules,DemoInstance,PatchScan opsNode

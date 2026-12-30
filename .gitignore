@@ -1,0 +1,36 @@
+# Local AWS material and private exports
+.aws/
+.env
+.env.*
+credentials
+credentials.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.tfstate*
+*stack-outputs*.json
+*.log
+logs/
+private/
+raw/
+originals/
+/[Ss]creenshots/
+
+# Python, build and editor state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+.venv/
+venv/
+.aws-sam/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
